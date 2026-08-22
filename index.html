@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Custom Bible</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>The Bible</h1>
+                <p>Restored Edition</p>
+            </div>
+            <div class="book-list" id="book-list">
+                <!-- Books will be injected here -->
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="top-nav">
+                <button id="menu-toggle" class="menu-toggle">☰</button>
+                <div class="current-reference" id="current-reference">Index</div>
+                <div class="nav-right">
+                    <button id="open-search-btn" class="nav-btn">SEARCH</button>
+                    <button id="scan-btn" class="nav-btn scan-btn">SCAN CHAPTER</button>
+                    <button id="music-toggle" class="nav-btn">Music: OFF</button>
+                    <button id="lexicon-toggle" class="nav-btn">Lexicon: OFF</button>
+                </div>
+            </header>
+            
+            <article class="reader-area" id="reader-area">
+                <div class="welcome-layout">
+                    <div class="welcome-message main-timeline">
+                        <h2>The Restored Truth</h2>
+                        <p class="subtitle">Welcome to a purer, historically grounded rendering of scripture.</p>
+                        
+                        <div class="timeline-box">
+                            <div class="box-number">1</div>
+                            <h3>The Apostolic Era & The Watchers</h3>
+                            <p>The earliest Christians and the Apostles themselves read, revered, and quoted the Book of Enoch (as seen in the Book of Jude). The original faith included a deep understanding of the spiritual realm, the rebellion of the Watchers, and divine judgment.</p>
+                        </div>
+                        
+                        <div class="timeline-box">
+                            <div class="box-number">2</div>
+                            <h3>The Councils & Scribal Alterations</h3>
+                            <p>Over centuries, as the church became institutionalized, ecumenical councils solidified dogmas. Later scribes inserted explicitly Trinitarian formulas (like the Johannine Comma in 1 John 5:7-8) into Latin manuscripts to enforce theology, while suppressing "inconvenient" texts like Enoch.</p>
+                        </div>
+                        
+                        <div class="timeline-box">
+                            <div class="box-number">3</div>
+                            <h3>The Restored Truth</h3>
+                            <p>Modern manuscript discoveries allow us to peel back centuries of institutional tampering. By removing these proven later insertions and reuniting the canon with Enoch, we arrive closer to the original, untampered historical faith and the full truth.</p>
+                        </div>
+                        
+                        <p class="select-prompt"><em>Select a book from the index to begin reading.</em></p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Footnote Modal -->
+            <div id="footnote-modal" class="footnote-modal">
+                <div class="footnote-header">
+                    <h3 id="footnote-word" class="footnote-word">Word</h3>
+                    <span id="footnote-strongs" class="footnote-strongs">H0000</span>
+                    <button id="close-footnote" class="close-footnote">&times;</button>
+                </div>
+                <div id="footnote-def" class="footnote-def">
+                    Definition goes here...
+                </div>
+            </div>
+
+            <!-- Verse Insight Modal -->
+            <div id="insight-modal" class="insight-modal">
+                <div class="insight-header">
+                    <h3 id="insight-title" class="insight-title">Verse Insight</h3>
+                    <button id="close-insight" class="close-insight" title="Close">&times;</button>
+                </div>
+                <div id="insight-content" class="insight-content">
+                    <!-- Structural breakdown injected here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Hidden YouTube Player -->
+    <div id="yt-player-container" style="display:none; position:absolute; width:0; height:0; overflow:hidden;">
+        <div id="ytplayer"></div>
+    </div>
+
+    <!-- Error Overlay -->
+    <div id="error-overlay" class="error-overlay">
+        <h1>ERROR</h1>
+        <h2>NO HIDDEN CODES DETECTED IN THIS CHAPTER</h2>
+    </div>
+
+    <!-- Secrets Box (Top Right) -->
+    <div id="secrets-modal" class="secrets-modal">
+        <div class="secrets-header">
+            <h3 id="secrets-title">Secret Title</h3>
+            <button id="close-secrets" class="close-secrets">&times;</button>
+        </div>
+        <div id="secrets-content" class="secrets-content">
+            Content goes here.
+        </div>
+    </div>
+
+    <!-- Minimizable Search Window -->
+    <div id="search-window" class="search-window">
+        <div class="search-header">
+            <input type="text" id="search-input" placeholder="Search the Scriptures..." autocomplete="off">
+            <div class="search-controls">
+                <button id="minimize-search" class="minimize-search" title="Minimize">&minus;</button>
+                <button id="close-search" class="close-search" title="Close">&times;</button>
+            </div>
+        </div>
+        <div class="search-stats">
+            <div class="stat-box">Total Verses: <span id="stat-total-verses">0</span></div>
+            <div class="stat-box">Found: <span id="stat-verses-found">0</span></div>
+            <div class="stat-box">Words: <span id="stat-word-count">0</span></div>
+        </div>
+        <div id="search-results" class="search-results">
+            <!-- Results injected here -->
+        </div>
+    </div>
+
+    <!-- Search Minimized Tab -->
+    <div id="search-minimized-tab" class="search-minimized-tab">
+        <span>🔍 Search Results</span>
+    </div>
+
+    <!-- YouTube IFrame API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <!-- Confetti JS -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="app.js?v=2"></script>
+</body>
+</html>
